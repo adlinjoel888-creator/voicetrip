@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Kanyakumari Triveni Sangam Sunrise with Thiruvalluvar Statue and Vivekananda Rock Memorial">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="35%" stop-color="#c2410c"/>
+      <stop offset="68%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="56%" r="32%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#fbbf24" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="50%" stop-color="#115e59"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="315" fill="url(#sky)"/>
+  <circle cx="400" cy="275" r="220" fill="url(#sunGlow)"/>
+  <circle cx="400" cy="272" r="52" fill="#fef3c7"/>
+  <rect y="310" width="800" height="190" fill="url(#sea)"/>
+  <!-- Sun reflection on three seas -->
+  <ellipse cx="400" cy="330" rx="140" ry="8" fill="#fde68a" opacity="0.45"/>
+  <ellipse cx="400" cy="355" rx="100" ry="7" fill="#fcd34d" opacity="0.35"/>
+  <ellipse cx="400" cy="382" rx="70" ry="6" fill="#fbbf24" opacity="0.28"/>
+  <ellipse cx="400" cy="415" rx="45" ry="5" fill="#fbbf24" opacity="0.2"/>
+  <!-- Left Rock Island & Vivekananda Rock Memorial -->
+  <path d="M120 335 Q160 295 235 302 Q300 296 335 335 Z" fill="#1c1917"/>
+  <rect x="195" y="266" width="66" height="36" fill="#292524"/>
+  <polygon points="188,266 228,244 268,266" fill="#1c1917"/>
+  <polygon points="212,244 228,224 244,244" fill="#1c1917"/>
+  <rect x="205" y="275" width="10" height="18" fill="#fbbf24" opacity="0.4"/>
+  <rect x="223" y="275" width="10" height="18" fill="#fbbf24" opacity="0.4"/>
+  <rect x="241" y="275" width="10" height="18" fill="#fbbf24" opacity="0.4"/>
+  <!-- Connecting Glass Bridge silhouette -->
+  <path d="M325 322 Q435 305 535 322" stroke="#f59e0b" stroke-width="3" fill="none" opacity="0.7"/>
+  <!-- Right Rock Island & 133ft Thiruvalluvar Statue -->
+  <path d="M515 338 Q565 292 645 300 Q695 308 720 338 Z" fill="#1c1917"/>
+  <rect x="595" y="272" width="44" height="30" fill="#292524"/>
+  <rect x="606" y="172" width="22" height="100" rx="5" fill="#1c1917"/>
+  <circle cx="617" cy="158" r="13" fill="#1c1917"/>
+  <path d="M609 148 Q617 136 625 148 Z" fill="#1c1917"/>
+  <!-- Ocean waves -->
+  <path d="M0 345 Q90 334 180 345 T360 345 T540 345 T720 345 T800 345" stroke="#5eead4" stroke-width="2.5" fill="none" opacity="0.45"/>
+  <path d="M0 395 Q110 382 220 395 T440 395 T660 395 T800 395" stroke="#99f6e4" stroke-width="2" fill="none" opacity="0.35"/>
+  <path d="M0 445 Q130 432 260 445 T520 445 T780 445" stroke="#ccfbf1" stroke-width="2" fill="none" opacity="0.25"/>
+</svg>
