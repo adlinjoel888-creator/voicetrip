@@ -59,13 +59,9 @@ export class VoiceSpeechService {
     }
   }
 
-  async startListening({ onStart, onInterim, onResult, onError, onEnd }) {
+  startListening({ onStart, onInterim, onResult, onError, onEnd }) {
     if (!this.recognitionSupported) {
-      onError?.(
-        this.lang === 'ta-IN'
-          ? 'இந்த உலாவியில் குரல் உள்ளீடு இல்லை. Chrome அல்லது Edge பயன்படுத்தவும் அல்லது கீழே தட்டச்சு செய்யவும்.'
-          : 'Voice recognition is unavailable in this browser. Please use Google Chrome or Edge, or type below.'
-      );
+      onError?.('Voice recognition is unavailable in this browser. Please use Google Chrome or Edge, or type below.');
       return false;
     }
 
@@ -75,21 +71,11 @@ export class VoiceSpeechService {
       return false;
     }
 
-    // Request / verify mic permission before starting SpeechRecognition
-    const micCheck = await this.checkMicrophoneStatus();
-    if (!micCheck.ok) {
-      const msg =
-        this.lang === 'ta-IN'
-          ? 'மைக்ரோஃபோன் அனுமதி இல்லை அல்லது மைக் இணைக்கப்படவில்லை. Chrome-ல் மைக் அனுமதி அளித்து மீண்டும் முயற்சிக்கவும்.'
-          : 'Microphone access is blocked or no mic was found. Click the camera/mic icon in Chrome’s address bar to allow microphone access, or type below.';
-      onError?.(msg);
-      return false;
-    }
-
+    // Start immediately in the button's click gesture. Awaiting getUserMedia first
+    // can consume the browser's transient activation and make SpeechRecognition fail.
     const recognition = new this.SpeechRecognitionCtor();
     recognition.lang = this.lang;
     recognition.interimResults = true;
-    // continuous=true prevents premature 2-second timeout before user begins speaking
     recognition.continuous = true;
     recognition.maxAlternatives = 3;
 
@@ -112,7 +98,7 @@ export class VoiceSpeechService {
         try {
           recognition.stop();
         } catch (_) {
-          // ignore
+          // Recognition may already have ended.
         }
         onResult?.(text);
       }
@@ -120,7 +106,7 @@ export class VoiceSpeechService {
 
     recognition.onstart = () => {
       this.isListening = true;
-      onStart?.(micCheck.label);
+      onStart?.('Browser microphone');
     };
 
     recognition.onresult = (event) => {
@@ -133,18 +119,15 @@ export class VoiceSpeechService {
           interim += chunk;
         }
       }
+
       const combined = (finalText + interim).trim();
       this._latestTranscript = combined;
-      if (combined) {
-        onInterim?.(combined);
-      }
+      if (combined) onInterim?.(combined);
 
       clearTimer();
       if (finalText.trim()) {
-        // Submit shortly after a completed phrase
         this._silenceTimer = setTimeout(finishWithTranscript, 650);
       } else if (interim.trim()) {
-        // If browser stalls on interim text, auto-submit after 1.6s pause
         this._silenceTimer = setTimeout(finishWithTranscript, 1600);
       }
     };
@@ -152,28 +135,21 @@ export class VoiceSpeechService {
     recognition.onerror = (event) => {
       clearTimer();
       this.isListening = false;
-      // If we already captured partial speech, deliver it instead of failing
+
       if (this._latestTranscript.trim() && !this._delivered) {
         this._delivered = true;
         onResult?.(this._latestTranscript.trim());
         return;
       }
-      const isTa = this.lang === 'ta-IN';
-      const errMap = {
-        'not-allowed': isTa
-          ? 'மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டது. Chrome முகவரிப் பட்டியில் மைக் அனுமதி வழங்கவும்.'
-          : 'Microphone permission denied. Allow microphone access in Chrome site settings or type your message.',
-        'no-speech': isTa
-          ? `குரல் கேட்கவில்லை (${micCheck.label}). மைக் மியூட் ஆகாமல் உள்ளதா எனப் பார்த்து, சத்தமாகப் பேசவும் அல்லது கீழே உள்ள பட்டன்களைத் தட்டவும்.`
-          : `No voice audio reached "${micCheck.label}". Check that your laptop mic isn’t muted in Windows Sound settings, speak closer, or tap any prompt chip below.`,
-        'audio-capture': isTa
-          ? 'மைக்ரோஃபோன் கண்டறியப்படவில்லை. கீழே தட்டச்சு செய்யலாம்.'
-          : 'No active microphone hardware detected. You can type or tap prompt chips below.',
-        network: isTa
-          ? 'குரல் சேவை இணையப் பிழை. கீழே தட்டச்சு செய்து பார்க்கவும்.'
-          : 'Chrome Speech Recognition needs an active internet connection. You can type your request below.'
+
+      const errors = {
+        'not-allowed': 'Microphone access is blocked. Allow microphone access for this site in your browser settings, then try again.',
+        'service-not-allowed': 'Voice recognition is blocked by the browser. Use Chrome or Edge, or type your request below.',
+        'no-speech': 'No speech was heard. Check that your microphone is not muted and try speaking again.',
+        'audio-capture': 'No active microphone was detected. Connect or enable a microphone, or type below.',
+        network: 'Voice recognition needs an internet connection. Check your connection or type below.'
       };
-      onError?.(errMap[event.error] || `Voice input error (${event.error}). Try typing below.`);
+      onError?.(errors[event.error] || ('Voice input error (' + event.error + '). Try again or type below.'));
     };
 
     recognition.onend = () => {
@@ -190,13 +166,12 @@ export class VoiceSpeechService {
     try {
       recognition.start();
       return true;
-    } catch (_) {
+    } catch (error) {
       this.isListening = false;
-      onError?.(
-        this.lang === 'ta-IN'
-          ? 'மைக்கை தொடங்க முடியவில்லை. மீண்டும் தட்டவும் அல்லது தட்டச்சு செய்யவும்.'
-          : 'Could not start microphone. Please try again or type below.'
-      );
+      const message = error?.name === 'NotAllowedError'
+        ? 'Microphone access is blocked. Allow microphone access for this site, then try again.'
+        : 'Could not start the microphone. Check site permissions and try again, or type below.';
+      onError?.(message);
       return false;
     }
   }
