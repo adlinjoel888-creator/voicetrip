@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore South India with VoiceTrip, your bilingual AI travel companion for destinations, attractions, routes, stays, and trip plans." />
+  <meta name="theme-color" content="#f5f8f6" />
+  <title>VoiceTrip – Your AI Travel Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+          <line x1="12" y1="19" x2="12" y2="22" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">VoiceTrip</div>
+        <div class="brand-sub" id="brandSub">Your AI Travel Companion</div>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-view="discover" id="navDiscover">Home</button>
+      <button class="nav-btn" data-view="attractions" id="navAttractions">Attractions</button>
+      <button class="nav-btn" data-view="transport" id="navTransport">Transport</button>
+      <button class="nav-btn" data-view="stays" id="navStays">Hotels &amp; Stays</button>
+      <button class="nav-btn" data-view="planner" id="navPlanner">My Planner</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <span class="active-dest-badge" id="activeDestBadge">Ooty</span>
+      <div class="lang-toggle" role="group" aria-label="Language selection">
+        <button class="lang-btn active" data-lang="en-IN">EN</button>
+        <button class="lang-btn" data-lang="ta-IN">தமிழ்</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+        <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="theme-moon" d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z" /><circle class="theme-sun" cx="12" cy="12" r="4" /><path class="theme-sun" d="M12 2v2m0 16v2m10-10h-2M4 12H2m17.07 7.07-1.42-1.42M6.35 6.35 4.93 4.93m14.14 0-1.42 1.42M6.35 17.65l-1.42 1.42" /></svg>
+        <span class="theme-toggle-label">Dark</span>
+      </button>
+      <button class="mobile-voice-toggle" id="mobileVoiceToggle" aria-label="Toggle Voice Assistant">
+        🎙️ Voice AI
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- VOICE-FIRST AI COMPANION STAGE (MAJOR FEATURE) -->
+    <aside class="voice-dock" id="voiceDock" aria-label="AI Voice Travel Assistant">
+      <div class="voice-header">
+        <div class="voice-orb-wrap" id="voiceOrbWrap">
+          <div class="voice-orb" id="voiceOrb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+            </svg>
+          </div>
+          <div class="voice-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="voice-meta">
+          <div class="voice-title-row">
+            <h2 id="voiceDockTitle">AI Voice Companion</h2>
+            <span class="voice-status-pill" id="voiceStatusPill">Ready</span>
+          </div>
+          <p class="voice-context-pill" id="voiceContextPill">Context: Ooty</p>
+        </div>
+      </div>
+
+      <div class="voice-controls">
+        <button class="mic-primary-btn" id="micPrimaryBtn">
+          <span class="mic-dot"></span>
+          <span id="micBtnLabel">Tap to Speak</span>
+        </button>
+        <button class="icon-pill-btn" id="muteSpeechBtn" title="Toggle spoken voice replies">
+          🔊 Sound On
+        </button>
+        <button class="icon-pill-btn" id="resetChatBtn" title="Reset conversation context">
+          ↺ Reset
+        </button>
+      </div>
+
+      <div class="interim-transcript" id="interimTranscript" hidden></div>
+
+      <div class="chat-feed" id="chatFeed" role="log" aria-live="polite"></div>
+
+      <div class="quick-prompts">
+        <div class="quick-prompts-label" id="quickPromptsLabel">Try saying or tapping:</div>
+        <div class="prompt-chips" id="promptChips"></div>
+      </div>
+
+      <form class="voice-input-form" id="voiceInputForm">
+        <input
+          type="text"
+          id="voiceTextInput"
+          placeholder="Ask about Ooty, routes, homestays, or trip plans..."
+          autocomplete="off"
+        />
+        <button type="submit" class="send-btn" aria-label="Send message">Send</button>
+      </form>
+    </aside>
+
+    <!-- DYNAMIC TRAVEL WORKSPACE -->
+    <section class="workspace" id="workspace"></section>
+  </main>
+
+  <footer class="app-footer">
+    <span id="footerLeft">VoiceTrip Prototype • South India &amp; Tamil Nadu Tourism</span>
+    <span class="demo-disclaimer" id="footerRight">Note: All schedules, fares, entry fees, and accommodation availability are simulated demonstration data.</span>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
