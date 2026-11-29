@@ -117,4 +117,4 @@ docker compose down
 ### Notes
 - The container serves the same static HTML, CSS, JavaScript, and image assets as the repository; it does not change application functionality.
 - Voice input/output uses the browser's Web Speech APIs. Microphone permission and speech recognition support depend on the browser and operating system. Use a supported browser such as current Google Chrome or Microsoft Edge and allow microphone access.
-- Transport schedules, fares, attraction details, and accommodation information remain simulated demonstration data, as described above.
+- Transport schedules, fares, attraction details, and accommodation information remain simulated demonstration data, as described above. 
