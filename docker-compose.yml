@@ -1,0 +1,9 @@
+services:
+  voicetrip:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voicetrip
+    ports:
+      - "8080:80"
+    restart: unless-stopped
