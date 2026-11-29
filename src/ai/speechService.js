@@ -71,17 +71,15 @@ export class VoiceSpeechService {
       return false;
     }
 
-    // Start immediately in the button's click gesture. Awaiting getUserMedia first
-    // can consume the browser's transient activation and make SpeechRecognition fail.
     const recognition = new this.SpeechRecognitionCtor();
     recognition.lang = this.lang;
-    recognition.interimResults = true;
-    recognition.continuous = true;
-    recognition.maxAlternatives = 3;
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
 
     this._latestTranscript = '';
     this._delivered = false;
-    let finalText = '';
+    const finalSegments = new Map();
 
     const clearTimer = () => {
       if (this._silenceTimer) {
@@ -90,18 +88,20 @@ export class VoiceSpeechService {
       }
     };
 
-    const finishWithTranscript = () => {
+    const deliverTranscript = (text) => {
+      const transcript = text.replace(/\s+/g, ' ').trim();
+      if (!transcript || this._delivered) return;
+
+      this._delivered = true;
+      this._latestTranscript = transcript;
+      this.isListening = false;
       clearTimer();
-      const text = (finalText || this._latestTranscript).trim();
-      if (text && !this._delivered) {
-        this._delivered = true;
-        try {
-          recognition.stop();
-        } catch (_) {
-          // Recognition may already have ended.
-        }
-        onResult?.(text);
+      try {
+        recognition.stop();
+      } catch (_) {
+        // Recognition may already have ended.
       }
+      onResult?.(transcript);
     };
 
     recognition.onstart = () => {
@@ -110,25 +110,26 @@ export class VoiceSpeechService {
     };
 
     recognition.onresult = (event) => {
-      let interim = '';
       for (let i = event.resultIndex; i < event.results.length; i++) {
-        const chunk = event.results[i][0].transcript;
-        if (event.results[i].isFinal) {
-          finalText += chunk + ' ';
-        } else {
-          interim += chunk;
+        const result = event.results[i];
+        if (result.isFinal) {
+          // Key by result index so a repeated browser event replaces the same
+          // segment instead of appending duplicate transcript text.
+          finalSegments.set(i, result[0].transcript);
         }
       }
 
-      const combined = (finalText + interim).trim();
-      this._latestTranscript = combined;
-      if (combined) onInterim?.(combined);
+      const transcript = Array.from(finalSegments.entries())
+        .sort(([left], [right]) => left - right)
+        .map(([, segment]) => segment)
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
 
-      clearTimer();
-      if (finalText.trim()) {
-        this._silenceTimer = setTimeout(finishWithTranscript, 650);
-      } else if (interim.trim()) {
-        this._silenceTimer = setTimeout(finishWithTranscript, 1600);
+      this._latestTranscript = transcript;
+      if (transcript) {
+        onInterim?.(transcript);
+        deliverTranscript(transcript);
       }
     };
 
@@ -136,9 +137,8 @@ export class VoiceSpeechService {
       clearTimer();
       this.isListening = false;
 
-      if (this._latestTranscript.trim() && !this._delivered) {
-        this._delivered = true;
-        onResult?.(this._latestTranscript.trim());
+      if (this._latestTranscript && !this._delivered) {
+        deliverTranscript(this._latestTranscript);
         return;
       }
 
@@ -155,9 +155,8 @@ export class VoiceSpeechService {
     recognition.onend = () => {
       clearTimer();
       this.isListening = false;
-      if (this._latestTranscript.trim() && !this._delivered) {
-        this._delivered = true;
-        onResult?.(this._latestTranscript.trim());
+      if (this._latestTranscript && !this._delivered) {
+        deliverTranscript(this._latestTranscript);
       }
       onEnd?.();
     };
@@ -165,6 +164,7 @@ export class VoiceSpeechService {
     this.recognition = recognition;
     try {
       recognition.start();
+      this.isListening = true;
       return true;
     } catch (error) {
       this.isListening = false;
