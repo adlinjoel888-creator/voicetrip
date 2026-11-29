@@ -90,3 +90,31 @@ python -m http.server 8080
 5. *"I need a homestay near Ooty Lake under ₹2,000"* → Filters Ooty Lake homestays under ₹2,000.
 6. *"Show me the cheapest one"* → Sorts and highlights the lowest-priced option.
 7. *"Plan a two-day trip to Ooty"* → Generates a 2-day itinerary with budget and timings.
+
+
+## Run with Docker (recommended for evaluation)
+
+VoiceTrip is a static website, so it does not need a Node.js build step or a backend server. Docker serves the existing project files with Nginx.
+
+### Prerequisites
+- Docker Desktop (Windows/macOS) or Docker Engine with the Docker Compose plugin (Linux).
+
+### Start the application
+From the repository's root directory (the folder containing `docker-compose.yml`), run:
+
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:8080** in your browser.
+
+To stop the application, press `Ctrl+C` in the terminal. If it was started in detached mode, run:
+
+```bash
+docker compose down
+```
+
+### Notes
+- The container serves the same static HTML, CSS, JavaScript, and image assets as the repository; it does not change application functionality.
+- Voice input/output uses the browser's Web Speech APIs. Microphone permission and speech recognition support depend on the browser and operating system. Use a supported browser such as current Google Chrome or Microsoft Edge and allow microphone access.
+- Transport schedules, fares, attraction details, and accommodation information remain simulated demonstration data, as described above.
