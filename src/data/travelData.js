@@ -12,7 +12,7 @@ export const DESTINATIONS = [
     elevation: '2,240 m',
     bestTime: 'March – June, September – November',
     climate: '14°C – 22°C • Misty & Cool',
-    heroImage: './assets/images/ooty.jpg',
+    heroImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Toy_train_ride_ooty.jpg?width=1600',
     mapCoords: { x: 122, y: 168 },
     summary:
       'Nestled in the Nilgiri Biosphere Reserve, Ooty charms visitors with rolling tea estates, colonial-era botanical gardens, misty mountain peaks, and the UNESCO-listed Nilgiri Mountain Railway.',
@@ -156,7 +156,7 @@ export const DESTINATIONS = [
     elevation: '2,133 m',
     bestTime: 'April – June, September – October',
     climate: '13°C – 20°C • Pine Forests & Mist',
-    heroImage: './assets/images/kodaikanal.jpg',
+    heroImage: 'https://images.unsplash.com/photo-1772729756487-4f0169ee28e5?auto=format&fit=crop&w=1600&q=85',
     mapCoords: { x: 196, y: 244 },
     summary:
       'Set in the Palani Hills, Kodaikanal is known for its star-shaped lake, misty cliff walks like Coaker’s Walk, towering Pillar Rocks, and peaceful pine forests.',
@@ -260,7 +260,7 @@ export const DESTINATIONS = [
     elevation: '1,600 m',
     bestTime: 'September – May',
     climate: '15°C – 24°C • Tea Valleys & Shola Mist',
-    heroImage: './assets/images/munnar.jpg',
+    heroImage: 'https://images.unsplash.com/photo-1777532996520-ed3d06cb2198?auto=format&fit=crop&w=1600&q=85',
     mapCoords: { x: 118, y: 274 },
     summary:
       'Where three mountain streams meet, Munnar blankets the Western Ghats in endless emerald tea plantations, rare Neelakurinji habitats, and misty reservoirs.',
@@ -364,7 +364,7 @@ export const DESTINATIONS = [
     elevation: '1,515 m',
     bestTime: 'October – June',
     climate: '16°C – 26°C • Coffee & Pepper Estates',
-    heroImage: './assets/images/yercaud.jpg',
+    heroImage: 'https://images.unsplash.com/photo-1671818309562-046a8a4e8500?auto=format&fit=crop&w=1600&q=85',
     mapCoords: { x: 235, y: 145 },
     summary:
       'Perched in the Shevaroy Hills just 45 minutes up 20 hairpin bends from Salem, Yercaud offers tranquil coffee estates, Emerald Lake, and budget-friendly hill charm.',
@@ -448,7 +448,7 @@ export const DESTINATIONS = [
     elevation: 'Sea Level',
     bestTime: 'October – March',
     climate: '24°C – 32°C • Ocean Breeze & Sunsets',
-    heroImage: './assets/images/kanyakumari.svg',
+    heroImage: 'https://images.unsplash.com/photo-1605822726565-88069f152c9c?auto=format&fit=crop&w=1600&q=85',
     mapCoords: { x: 200, y: 345 },
     summary:
       'At India’s southernmost cape, the Bay of Bengal, Indian Ocean, and Arabian Sea converge around iconic ocean monuments dedicated to Swami Vivekananda and Tamil poet Thiruvalluvar.',
@@ -552,7 +552,7 @@ export const DESTINATIONS = [
     elevation: '411 m',
     bestTime: 'September – March',
     climate: '22°C – 32°C • Foothills & Culture',
-    heroImage: './assets/images/coimbatore.jpg',
+    heroImage: 'https://images.unsplash.com/photo-1663672559784-d6d458c7e85f?auto=format&fit=crop&w=1600&q=85',
     mapCoords: { x: 182, y: 198 },
     summary:
       'Known as the Manchester of South India and the ideal transit hub to Ooty and Munnar, Coimbatore blends Western Ghats hill temples, Adiyogi monument, and Kongu cuisine.',
